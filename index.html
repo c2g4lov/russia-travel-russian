@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>俄罗斯旅行俄语 · 中国游客版</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Russia Travel Russian</p>
+          <h1>给中国游客的俄罗斯旅行俄语</h1>
+          <p class="hero-text">
+            这不是通用语言课，而是一套给来俄罗斯旅游的中国人准备的旅行俄语工具。
+            课程按真实旅行路线展开，从机场、酒店、地铁、景点到应急求助，先把最能立刻用上的句子背会。
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button" data-scroll-target="#lesson-panel">
+              从游客第一课开始
+            </button>
+            <button class="ghost-button" data-scroll-target="#city-panel">
+              先看三城文化
+            </button>
+          </div>
+          <div class="hero-stats" id="hero-stats">
+            <div class="stat-card">
+              <span class="stat-number" id="completed-lessons-count">0</span>
+              <span class="stat-label">已完成课程</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" id="saved-phrases-count">0</span>
+              <span class="stat-label">收藏句子</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" id="city-guide-count">0</span>
+              <span class="stat-label">城市文化卡</span>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-board">
+          <div class="board-topline">旅行前先背这些</div>
+          <div class="board-card">
+            <p class="board-title">这几句比背语法更值</p>
+            <ul class="board-list">
+              <li>У меня бронь. / 我有预订。</li>
+              <li>Где вход? / 入口在哪？</li>
+              <li>Можно фото? / 可以拍照吗？</li>
+              <li>Я не понимаю. / 我听不懂。</li>
+            </ul>
+          </div>
+          <div class="board-tip">
+            目标不是“学完俄语”，而是“到俄罗斯旅游时不会卡住”。
+          </div>
+        </aside>
+      </header>
+
+      <main class="content-grid">
+        <section class="path-panel card-panel" id="path-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">学习路径</p>
+              <h2>按旅行路线学 8 节高频场景</h2>
+            </div>
+            <p class="panel-note">每课围绕一个真实旅游环节，不讲语法术语，直接学能开口的句块。</p>
+          </div>
+          <div class="lesson-grid" id="lesson-grid"></div>
+        </section>
+
+        <section class="lesson-panel card-panel" id="lesson-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">当前课程</p>
+              <h2 id="lesson-title">课程加载中</h2>
+            </div>
+            <div class="lesson-controls">
+              <button class="secondary-button" id="mark-complete-button">
+                标记完成
+              </button>
+              <button class="secondary-button" id="next-lesson-button">
+                下一课
+              </button>
+            </div>
+          </div>
+          <div class="lesson-meta" id="lesson-meta"></div>
+          <div class="lesson-layout">
+            <article class="lesson-main">
+              <div class="scene-box" id="scene-box"></div>
+              <div class="phrase-list" id="phrase-list"></div>
+            </article>
+
+            <aside class="lesson-side">
+              <div class="mini-card">
+                <p class="mini-label">替换练习</p>
+                <div id="drill-box"></div>
+              </div>
+              <div class="mini-card">
+                <p class="mini-label">本课关键词</p>
+                <div class="word-cloud" id="word-cloud"></div>
+              </div>
+              <div class="mini-card">
+                <p class="mini-label">旅行提醒</p>
+                <div id="tip-box"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="city-panel card-panel" id="city-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">城市文化</p>
+              <h2>去莫斯科、圣彼得堡、摩尔曼斯克前先懂一点</h2>
+            </div>
+            <p class="panel-note">不是旅行攻略，而是帮助游客理解当地节奏、礼貌方式和城市气质。</p>
+          </div>
+          <div class="tips-row" id="travel-tips"></div>
+          <div class="city-grid" id="city-grid"></div>
+        </section>
+
+        <section class="review-panel card-panel" id="review-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">轻量复习</p>
+              <h2>像抽卡一样复习旅行句子</h2>
+            </div>
+            <p class="panel-note">先看中文场景，自己想一句，再翻答案，再点发音模仿。</p>
+          </div>
+          <div class="review-card" id="review-card">
+            <p class="review-prompt-label">中文场景</p>
+            <h3 id="review-prompt">加载中</h3>
+            <div class="review-answer" id="review-answer" hidden>
+              <p class="review-russian" id="review-russian"></p>
+              <p class="review-pronunciation" id="review-pronunciation"></p>
+              <p class="review-note" id="review-note"></p>
+            </div>
+            <div class="review-actions">
+              <button class="primary-button" id="show-answer-button">显示答案</button>
+              <button class="secondary-button" id="play-review-button">播放发音</button>
+            </div>
+            <div class="memory-actions">
+              <button class="memory-button" data-memory="hard">有点卡</button>
+              <button class="memory-button" data-memory="good">还不错</button>
+              <button class="memory-button" data-memory="easy">很熟了</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="emergency-panel card-panel" id="emergency-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">应急模式</p>
+              <h2>需要时立刻翻出来说</h2>
+            </div>
+            <p class="panel-note">把游客最容易卡住的句子压到最前面，机场、酒店、景点和应急都能用。</p>
+          </div>
+          <div class="emergency-toolbar">
+            <input
+              type="search"
+              id="emergency-search"
+              class="search-input"
+              placeholder="搜索中文或俄语，例如：厕所 / метро / фото"
+            />
+            <button class="secondary-button" id="random-emergency-button">
+              随机一句
+            </button>
+          </div>
+          <div class="emergency-list" id="emergency-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="lesson-card-template">
+      <button class="lesson-card" type="button">
+        <span class="lesson-order"></span>
+        <span class="lesson-card-title"></span>
+        <span class="lesson-card-focus"></span>
+      </button>
+    </template>
+
+    <template id="phrase-template">
+      <article class="phrase-card">
+        <div class="phrase-head">
+          <div>
+            <p class="phrase-russian"></p>
+            <p class="phrase-pronunciation"></p>
+          </div>
+          <div class="phrase-buttons">
+            <button class="icon-button play-button" type="button">发音</button>
+            <button class="icon-button save-button" type="button">收藏</button>
+          </div>
+        </div>
+        <p class="phrase-chinese"></p>
+        <p class="phrase-note"></p>
+      </article>
+    </template>
+
+    <template id="city-card-template">
+      <article class="city-card">
+        <p class="panel-kicker city-kicker"></p>
+        <h3 class="city-title"></h3>
+        <p class="city-subtitle"></p>
+        <p class="city-highlight"></p>
+        <div class="city-phrase-box">
+          <p class="mini-label">先学一句</p>
+          <p class="phrase-russian city-phrase-russian"></p>
+          <p class="phrase-pronunciation city-phrase-pronunciation"></p>
+          <p class="phrase-chinese city-phrase-chinese"></p>
+        </div>
+        <div class="culture-list"></div>
+      </article>
+    </template>
+
+    <template id="emergency-item-template">
+      <article class="emergency-item">
+        <div>
+          <p class="emergency-russian"></p>
+          <p class="emergency-pronunciation"></p>
+          <p class="emergency-chinese"></p>
+        </div>
+        <div class="phrase-buttons">
+          <button class="icon-button emergency-play-button" type="button">发音</button>
+          <button class="icon-button emergency-save-button" type="button">收藏</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
